@@ -38,7 +38,7 @@ export default async function Applications({ searchParams }: { searchParams: Pro
     <AdminHeading title="Job applications" intro="Applications received through the careers pages, newest first." />
     {rows.length === 0 && <AdminPanel><p>No applications on this page.</p></AdminPanel>}
     {rows.slice(0, pageSize).map(row => <AdminPanel key={row.id} title={row.name}>
-      <p><strong>{openings.find(job => job.slug === row.role)?.title ?? row.role}</strong> · {adminDate(row.created_at)}</p>
+      <p><strong>{openings.find(job => job.slug === row.role)?.title ?? (row.role === "sales-and-support-executive" ? "Sales and Support Executive" : row.role)}</strong> · {adminDate(row.created_at)}</p>
       <p><a className="text-link" href={`mailto:${row.email}`}>{row.email}</a></p>
       <p style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{row.experience}</p>
       {row.resume && <a className="text-link" href={row.resume} target="_blank" rel="noopener noreferrer">View CV or portfolio</a>}

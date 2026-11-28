@@ -41,10 +41,11 @@ try {
     assert.match(await response.text(), /<h1\b/, page);
   }
   const jobs = await (await request("/careers")).text();
-  for (const slug of ["junior-marketer", "senior-marketer", "sales-and-support-executive"]) {
+  for (const slug of ["junior-marketer", "senior-marketer", "business-development-client-relationship-executive"]) {
     assert.ok(jobs.includes(`href="/careers/${slug}"`));
     assert.match(await (await request(`/careers/${slug}`)).text(), /Submit application/);
   }
+  assert.equal((await request("/careers/sales-and-support-executive")).status, 308);
   assert.equal((await request("/careers/unknown")).status, 404);
   const db = await runtime.getD1Database("DB");
   const migration = await readFile(new URL("../drizzle/0000_lumpy_prima.sql", import.meta.url), "utf8");

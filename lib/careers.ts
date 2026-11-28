@@ -34,20 +34,12 @@ export const openings = [
     ],
   },
   {
-    slug: "sales-and-support-executive",
-    title: "Sales and Support Executive",
-    team: "Client services",
-    salary: "৳15,000–25,000",
-    summary: "Guide prospective clients from their first enquiry and help existing clients get answers from the right people.",
-    responsibilities: [
-      "Respond to incoming enquiries and understand each prospect’s goals.",
-      "Coordinate discovery calls and keep track of conversations and follow-ups.",
-      "Work with the marketing team to resolve client questions and share updates.",
-    ],
-    skills: [
-      "Clear, considerate communication in calls and written messages.",
-      "An organised approach to follow-ups and client records.",
-      "An interest in digital marketing and explaining services to prospective clients.",
-    ],
+    slug: "business-development-client-relationship-executive",
+    title: "Business Development & Client Relationship Executive",
+    team: "Business development",
+    salary: "৳15,000–18,000",
+    incentive: "Performance-based commission",
+    location: "Mirpur-11, Avenue-5, Main Road, Dhaka",
+    summary: "Convert incoming enquiries into clients, qualify growth opportunities and guide businesses through onboarding.",
   },
 ];

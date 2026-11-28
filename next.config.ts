@@ -4,7 +4,8 @@ const config: NextConfig = {
   poweredByHeader: false,
   experimental: { optimizePackageImports: ["lucide-react", "motion", "recharts"], serverActions: { bodySizeLimit: "6mb" } },
   async redirects() {
-    return [{ source: "/opengraph-image", destination: "/images/brand/social-card.png", permanent: true }];
+    return [{ source: "/careers/sales-and-support-executive", destination: "/careers/business-development-client-relationship-executive", permanent: true },
+      { source: "/opengraph-image", destination: "/images/brand/social-card.png", permanent: true }];
   },
   async headers() {
     const framePolicy = (ancestors: string) => ({
