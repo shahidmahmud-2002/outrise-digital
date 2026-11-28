@@ -1,23 +1,15 @@
 export const openings = [
   {
-    slug: "junior-marketer",
-    title: "Junior Marketer",
+    slug: "junior-marketer" as const,
+    title: "Junior Digital Marketer",
     team: "Performance marketing",
     salary: "৳15,000–25,000",
-    summary: "Help launch paid campaigns and turn daily results into clear next steps for the team.",
-    responsibilities: [
-      "Prepare ad copy, creative variations and campaign setups for review.",
-      "Check spend, pacing and conversions across Meta, Google and TikTok Ads.",
-      "Keep a record of creative tests and share what changed in weekly reports.",
-    ],
-    skills: [
-      "Familiarity with paid social or search campaigns.",
-      "Comfort working with spreadsheets and checking your own numbers.",
-      "Clear writing and attention to detail when setting up an ad.",
-    ],
+    experience: "6 months–1 year of practical experience · Skilled freshers welcome",
+    location: "Mirpur-11, Avenue-5, Main Road, Dhaka",
+    summary: "Work alongside senior marketers to launch paid campaigns, test creative ideas and turn campaign data into decisions. If you’re new to the field and have a strong grounding in paid advertising, we encourage you to apply.",
   },
   {
-    slug: "senior-marketer",
+    slug: "senior-marketer" as const,
     title: "Performance Marketer",
     team: "Performance marketing",
     salary: "৳25,000–35,000",
@@ -26,7 +18,7 @@ export const openings = [
     summary: "Own paid acquisition from market research and creative strategy to media buying, measurement and profitable growth.",
   },
   {
-    slug: "business-development-client-relationship-executive",
+    slug: "business-development-client-relationship-executive" as const,
     title: "Business Development & Client Relationship Executive",
     team: "Business development",
     salary: "৳15,000–18,000",
