@@ -4,6 +4,7 @@ import { getFaqs, getPosts, getServices, getSettings, pageMeta } from "@/lib/sit
 import { industries } from "@/lib/content";
 import { Action, Conversion, Eyebrow, FAQList, FounderPortrait, Office, SectionHeading } from "@/components/ui";
 import { CoreServices, GrowthServices } from "@/components/service-cards";
+import { CustomerOrbit } from "@/components/customer-orbit";
 import { Ecosystem } from "@/components/ecosystem";
 import { PlatformIcon } from "@/components/platform-icons";
 import { GrowthProcess, PainPoints } from "@/components/home-interactives";
@@ -79,6 +80,7 @@ export default async function Home() {
     {core.length > 0 && <section className="section" id="performance-marketing"><div className="container">
       <SectionHeading label="Performance marketing" title={settings.core_heading} intro={settings.core_intro} />
       <CoreServices services={core} />
+      {platforms.length > 0 && <CustomerOrbit platforms={platforms.map(({ slug, title }) => ({ slug, title }))} />}
     </div></section>}
 
     {growth.length > 0 && <section className="section section--soft"><div className="container">

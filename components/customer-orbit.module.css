@@ -1,0 +1,79 @@
+.panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: clamp(1rem, 2vw, 2rem);
+  border: 1px solid #ecdcd8;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at center, #ffebe3 0%, #fff9f6 36%, transparent 72%),
+    radial-gradient(#d9c6c0 .8px, transparent .9px) 0 0 / 16px 16px, #fffcfa;
+}
+.field {
+  position: relative;
+  width: 100%;
+  max-width: 52rem;
+  height: clamp(21rem, 34vw, 26rem);
+  margin-inline: auto;
+}
+.field::before, .field::after {
+  content: "";
+  position: absolute;
+  inset: 16% 16%;
+  border: 1px dashed #c89181;
+  border-radius: 50%;
+}
+.field::after { inset: 25% 27%; border: 1px solid #efd4cc; }
+.hub, .node {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: .45rem;
+  white-space: nowrap;
+}
+.hub { top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: clamp(1rem, 2vw, 1.35rem); }
+.customerIcon, .tile, .control { display: grid; place-items: center; }
+.customerIcon {
+  width: 3.8rem;
+  height: 3.8rem;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #ef6244, #bc2b29);
+  color: white;
+  box-shadow: 0 0 0 7px #f8ded4, 0 7px 20px #9d302229;
+}
+.node {
+  offset-path: ellipse(34% 34% at 50% 50%);
+  offset-distance: var(--start);
+  offset-rotate: 0deg;
+  offset-anchor: center;
+  color: #392a28;
+  font-size: .875rem;
+  font-weight: 650;
+}
+.tile {
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 14px;
+  border: 1px solid #efc8bc;
+  background: white;
+  box-shadow: 0 4px 10px #61311912;
+}
+.control {
+  position: absolute;
+  bottom: .75rem;
+  right: .75rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid #e7d8d3;
+  background: white;
+  border-radius: 50%;
+  color: #5f4035;
+  cursor: pointer;
+}
+.control:hover { background: #fff4ef; }
+@media (prefers-reduced-motion: no-preference) {
+  .node { animation: travel 22s linear infinite; }
+  .field[data-paused="true"] .node { animation-play-state: paused; }
+}
+@keyframes travel { to { offset-distance: calc(var(--start) + 100%); } }
+@media (prefers-reduced-motion: reduce) { .control { display: none; } }
