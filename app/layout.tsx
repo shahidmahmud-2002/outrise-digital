@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: origin ? new URL(origin) : undefined,
     title: settings.seo_title,
     description: settings.seo_description,
-    icons: { icon: settings.favicon || "/icons/temporary-symbol.svg" },
+    icons: { icon: settings.favicon || "/icons/outrise-mark.png" },
   };
 }
 

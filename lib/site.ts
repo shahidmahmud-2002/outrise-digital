@@ -43,6 +43,8 @@ export const getSettings = cache(async (): Promise<SiteSettings> => {
   for (const key of ["logo", "favicon", "founder_portrait", "social_image", "facebook", "linkedin", "instagram", "youtube"] as const) {
     settings[key] = imageUrl(settings[key]);
   }
+  if (settings.logo === "/images/brand/temporary-wordmark.svg") settings.logo = defaultSettings.logo;
+  if (settings.favicon === "/icons/temporary-symbol.svg") settings.favicon = defaultSettings.favicon;
   return settings;
 });
 

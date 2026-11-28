@@ -46,7 +46,7 @@ export function Header({ settings, services }: { settings: SiteSettings; service
   };
 
   const labels = { core: "Core Marketing", growth: "Growth Solutions" };
-  const logo = settings.logo || "/images/brand/temporary-wordmark.svg";
+  const logo = settings.logo || "/images/brand/outrise-wordmark.png";
 
   function navLink(item: (typeof navLinks)[number]) {
     return <Link key={item.href} className="nav-link" aria-current={path === item.href ? "page" : undefined} onClick={close} href={item.href}>{item.label}</Link>;
@@ -85,7 +85,7 @@ export function Header({ settings, services }: { settings: SiteSettings; service
     <dialog className="mobile-drawer" ref={drawer} onClose={() => drawerToggle.current?.focus()} aria-label="Main navigation">
       <div className="drawer-head">
         <Link href="/" onClick={close} aria-label={`${settings.business_name} home`}>
-          <Image src={settings.favicon || "/icons/temporary-symbol.svg"} className="brand-symbol" width={42} height={42} alt="" unoptimized />
+          <Image src={settings.favicon || "/icons/outrise-mark.png"} className="brand-symbol" width={42} height={42} alt="" unoptimized />
         </Link>
         <button type="button" className="icon-button" aria-label="Close navigation" onClick={close}><X aria-hidden="true" /></button>
       </div>

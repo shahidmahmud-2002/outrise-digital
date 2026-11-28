@@ -198,8 +198,8 @@ export const faqs: FAQ[] = [
 
 export const defaultSettings = {
   business_name: "Outrise Digital",
-  logo: "/images/brand/temporary-wordmark.svg",
-  favicon: "/icons/temporary-symbol.svg",
+  logo: "/images/brand/outrise-wordmark.png",
+  favicon: "/icons/outrise-mark.png",
   office_address: "Mirpur-11, Avenue-5, Main Road, Dhaka, Bangladesh",
   contact_email: "", phone: "", whatsapp: "", facebook: "", linkedin: "", instagram: "", youtube: "",
   founder_name: "Shahid Mahmud",

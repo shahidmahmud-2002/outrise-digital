@@ -9,7 +9,7 @@ import { PlatformIcon } from "@/components/platform-icons";
 import { imageUrl, siteOrigin } from "@/lib/site";
 
 export function Logo({ settings, symbol = false }: { settings: SiteSettings; symbol?: boolean }) {
-  const fallback = symbol ? "/icons/temporary-symbol.svg" : "/images/brand/temporary-wordmark.svg";
+  const fallback = symbol ? "/icons/outrise-mark.png" : "/images/brand/outrise-wordmark.png";
   const src = (symbol ? settings.favicon : settings.logo) || fallback;
   return <Image className={symbol ? "brand-symbol" : "wordmark"} src={src} alt={settings.business_name} width={symbol ? 42 : 180} height={symbol ? 42 : 45} unoptimized />;
 }
