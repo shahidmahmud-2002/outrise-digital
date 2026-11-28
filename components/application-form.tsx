@@ -43,7 +43,7 @@ export function ApplicationForm({ slug, title, team }: { slug: string; title: st
       setStatus("idle");
     }
   }
-  return <section id="apply" className={styles.application}><h2>Your application</h2>
+  return <section id="apply" tabIndex={-1} aria-labelledby="application-heading" className={styles.application}><h2 id="application-heading">Your application</h2>
     {status === "sent" ? <p role="status">Application received for {title}. Thank you for applying.</p> :
       <form onSubmit={submit} className={styles.form}>
         <label>Full name <b>*</b><input name="name" autoComplete="name" placeholder="Your full name" minLength={2} maxLength={100} required /></label>
