@@ -78,11 +78,10 @@ The site uses the supplied Outrise symbol for its branding.
 | Asset requested | Current treatment |
 | --- | --- |
 | `ChatGPT Image Sep 22, 2026, 12_50_27 AM.png` | Pending as an internal art-direction reference. The banner is never shown on the site. |
-| `fb828f71-1502-46fa-85e9-81e8c149dab6 (1) (4)(2).png` | A labeled initials panel serves as the temporary founder portrait. |
+| `polotno (7).png` | Founder portrait on the home and About pages, served as `public/images/founder/shahid-mahmud.webp`. |
 | `outrise-digital.png` | Outrise symbol with the site wordmark in `public/images/brand/outrise-wordmark.png`. |
 | `polotno.png` | Transparent Outrise symbol in `public/icons/outrise-mark.png`. |
 
-- [ ] Replace the founder placeholder with the approved portrait.
 - [ ] Set the verified production domain, email, phone, WhatsApp number, and social channels. Unset public contact channels remain hidden.
 - [ ] Apply the production migrations, configure Supabase, and provision an administrator.
 - [ ] Configure and verify the Resend sender and recipients.

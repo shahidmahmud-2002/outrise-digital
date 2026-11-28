@@ -45,6 +45,7 @@ export const getSettings = cache(async (): Promise<SiteSettings> => {
   }
   if (settings.logo === "/images/brand/temporary-wordmark.svg") settings.logo = defaultSettings.logo;
   if (settings.favicon === "/icons/temporary-symbol.svg") settings.favicon = defaultSettings.favicon;
+  settings.founder_portrait ||= defaultSettings.founder_portrait;
   return settings;
 });
 

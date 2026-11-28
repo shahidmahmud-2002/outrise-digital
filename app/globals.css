@@ -288,11 +288,7 @@ small { font-size: .825rem; }
 .founder-layout .section-heading { margin-bottom: 19px; }
 .founder-layout p:not(.founder-signoff) { color: var(--muted); margin-bottom: 14px; }
 .founder-portrait { border-radius: 13px; border: 1px solid var(--border); overflow: hidden; background: var(--surface); }
-.founder-portrait > img { width: 100%; aspect-ratio: 1.03; object-fit: cover; object-position: center; }
-.portrait-placeholder { position: relative; isolation: isolate; aspect-ratio: 1.12; display: grid; align-content: center; justify-items: center; color: #fff; background: linear-gradient(140deg,#202020, #393939 63%, #161616); overflow: hidden; }
-.portrait-grid { position: absolute; inset: 0; z-index: -1; background: linear-gradient(145deg, transparent 60%, #666 60.05%, #666 60.3%, transparent 60.4%), radial-gradient(#888 1px, transparent 1px) 0 0/24px 24px; opacity: .34; }
-.portrait-placeholder > span { color: #dcdcdc; line-height: 1; font: 700 clamp(5rem, 12vw, 11.5rem)/.9 var(--font-display); letter-spacing: -.12em; margin-left: -.1em; }
-.portrait-placeholder small { margin-top: 15px; color: #eee; }
+.founder-portrait > img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: center top; }
 .founder-portrait figcaption { display: flex; justify-content: space-between; gap: 5px 12px; flex-wrap: wrap; padding: 13px 17px; font-size: .9rem; }
 .founder-portrait figcaption span:first-child { font-weight: 700; }
 .founder-portrait figcaption span:last-child { color: var(--muted); }

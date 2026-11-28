@@ -40,4 +40,4 @@ Lighthouse navigation runs report Total Blocking Time. Production INP and the ot
 - Verify administrator and prospect emails after configuring the Resend sender and recipient.
 - Verify consent and matching browser and server conversion IDs in the production ad accounts once the authorized tracking identifiers and credentials are set.
 - Review the privacy and terms pages, service offerings, and all six starter drafts before launch.
-- Replace the temporary brand assets and portrait placeholder with the approved files.
+- Replace the temporary brand assets with the approved files.

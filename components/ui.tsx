@@ -6,7 +6,7 @@ import {
 import type { ReactNode } from "react";
 import type { FAQ, Service, SiteSettings } from "@/lib/content";
 import { PlatformIcon } from "@/components/platform-icons";
-import { imageUrl, siteOrigin } from "@/lib/site";
+import { siteOrigin } from "@/lib/site";
 
 export function Logo({ settings, symbol = false }: { settings: SiteSettings; symbol?: boolean }) {
   const fallback = symbol ? "/icons/outrise-mark.png" : "/images/brand/outrise-wordmark.png";
@@ -92,13 +92,8 @@ export function Conversion({ settings }: { settings: SiteSettings }) {
 }
 
 export function FounderPortrait({ settings }: { settings: SiteSettings }) {
-  const portrait = imageUrl(settings.founder_portrait);
   return <figure className="founder-portrait">
-    {portrait ? <Image src={portrait} alt={settings.founder_name} width={760} height={840} sizes="(max-width: 767px) 92vw, 40vw" unoptimized={portrait.startsWith("http")} />
-      : <div className="portrait-placeholder" role="img" aria-label="Temporary founder portrait placeholder">
-        <div className="portrait-grid" aria-hidden="true" /><span aria-hidden="true">{settings.founder_name.split(/\s+/).slice(0, 2).map(word => word[0]).join("")}</span>
-        <small>Founder portrait placeholder</small>
-      </div>}
+    <Image src={settings.founder_portrait} alt={settings.founder_name} width={1200} height={1200} unoptimized />
     <figcaption><span>{settings.founder_name}</span><span>{settings.founder_role}</span></figcaption>
   </figure>;
 }

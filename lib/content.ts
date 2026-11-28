@@ -204,7 +204,7 @@ export const defaultSettings = {
   contact_email: "", phone: "", whatsapp: "", facebook: "", linkedin: "", instagram: "", youtube: "",
   founder_name: "Shahid Mahmud",
   founder_role: "Founder & CEO",
-  founder_portrait: "",
+  founder_portrait: "/images/founder/shahid-mahmud.webp",
   founder_bio: "Shahid Mahmud is a digital marketer focused on performance marketing, business strategy, customer acquisition, and data-driven growth.",
   founder_message: "Outrise Digital is built around the belief that effective marketing starts with understanding the business, the customer, and the economics behind every campaign.",
   mission: "To help businesses make smarter marketing decisions and build sustainable growth through research, strategy, creative thinking, and performance marketing.",
