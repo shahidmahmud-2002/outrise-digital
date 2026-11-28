@@ -57,11 +57,13 @@ try {
   });
   assert.equal(validation.status, 422);
   assert.equal((await request("/unknown-page-check")).status, 404);
+  const archive = await request("/outrise-digital-source.zip");
   if (process.argv.includes("--include-source")) {
-    const archive = await request("/outrise-digital-source.zip");
     assert.equal(archive.headers.get("content-type"), "application/zip");
     assert.equal(archive.headers.get("cache-control"), "private, no-store");
     assert.equal(Buffer.from(await archive.arrayBuffer()).readUInt32LE(0), 0x04034b50);
+  } else {
+    assert.equal(archive.status, 404);
   }
   console.log(`Worker serves the homepage, ${assets.size} linked assets, public pages, social image, admin and API routes.`);
 } finally {

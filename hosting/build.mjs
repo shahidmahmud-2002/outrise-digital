@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { copyFile, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { extname, join, relative, sep } from "node:path";
 
 const env = { ...process.env, OUTRISE_SITES_BUILD: "1", WRANGLER_SEND_METRICS: "false" };
@@ -7,8 +7,11 @@ const run = (file, args) => execFileSync(file, args, { env, stdio: "inherit" });
 run(process.execPath, ["node_modules/@opennextjs/cloudflare/dist/cli/index.js", "build"]);
 
 const assets = ".open-next/assets";
+const sourceArchive = join(assets, "outrise-digital-source.zip");
 if (process.argv.includes("--include-source")) {
-  run("git", ["archive", "--format=zip", "--prefix=outrise-digital/", "--output=" + join(assets, "outrise-digital-source.zip"), "HEAD"]);
+  run("git", ["archive", "--format=zip", "--prefix=outrise-digital/", "--output=" + sourceArchive, "HEAD"]);
+} else {
+  await rm(sourceArchive, { force: true });
 }
 
 const types = {
