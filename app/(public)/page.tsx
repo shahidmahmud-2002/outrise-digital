@@ -45,7 +45,7 @@ export default async function Home() {
 
   return <>
     <section className="hero">
-      <div className="hero-grid-bg" aria-hidden="true" />
+      <div className="hero-backdrop" aria-hidden="true" />
       <div className="container hero-inner">
         <div className="hero-copy">
           <Eyebrow>{settings.hero_eyebrow}</Eyebrow>

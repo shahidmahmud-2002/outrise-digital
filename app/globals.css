@@ -114,20 +114,28 @@ small { font-size: .825rem; }
 .section-heading--center { text-align: center; margin-inline: auto; }
 .section-heading--center > p { margin-inline: auto; }
 
-.hero { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(113deg, white 34%, #fffafa 70%, #fff0f1 100%); border-bottom: 1px solid #f0e9e9; }
-.hero-grid-bg { position: absolute; z-index: -1; inset: 0 0 0 38%; background-image: linear-gradient(90deg, #e51e2610 1px, transparent 1px), linear-gradient(#e51e2610 1px, transparent 1px); background-size: 37px 37px; mask-image: linear-gradient(90deg,transparent,black 65%); }
-.hero-grid-bg::after { position: absolute; content: ""; width: 530px; aspect-ratio: 1; right: -230px; top: -92px; border: 1px solid #e51e261c; border-radius: 50%; box-shadow: 0 0 0 56px #e51e2608, 0 0 0 114px #e51e2607; }
+.hero { position: relative; isolation: isolate; overflow: hidden; background: #36170e; border-bottom: 1px solid #522a1b; }
+.hero-backdrop { position: absolute; z-index: -2; inset: -18px; pointer-events: none; background: url("/images/brand/hero-canyon.webp") center 58% / cover no-repeat; filter: blur(5px); }
+.hero::after { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; background: linear-gradient(100deg, rgba(24, 9, 6, .82), rgba(35, 13, 6, .51) 52%, rgba(31, 10, 5, .17)); }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-backdrop { animation: hero-canyon-drift 22s ease-in-out infinite alternate; }
+}
+@keyframes hero-canyon-drift {
+  from { transform: scale(1.03) translate(-0.8%, 0.4%); }
+  to { transform: scale(1.12) translate(1.4%, -0.8%); }
+}
 .hero-inner { min-height: 590px; padding-block: clamp(55px, 5.7vw, 84px); display: grid; grid-template-columns: 1.08fr 1fr; align-items: center; gap: clamp(22px, 4vw, 60px); }
-.hero-copy { position: relative; z-index: 1; }
-.hero-copy .eyebrow { margin-bottom: 23px; }
+.hero-copy { position: relative; z-index: 1; color: #fff; }
+.hero-copy .eyebrow { margin-bottom: 23px; color: #ffd4bc; }
+.hero-copy .eyebrow > span { background: #ffad83; }
 .hero h1 { font-size: clamp(3.15rem, 5.7vw, 5.7rem); letter-spacing: -.071em; line-height: .985; text-wrap: initial; }
-.hero em { color: var(--red); font-style: normal; }
-.hero-copy > p { font-size: clamp(1rem, 1.3vw, 1.175rem); color: #4e4e4e; line-height: 1.65; margin-top: 25px; max-width: 53ch; }
+.hero em { color: #ffac87; font-style: normal; }
+.hero-copy > p { font-size: clamp(1rem, 1.3vw, 1.175rem); color: #fff2e9; line-height: 1.65; margin-top: 25px; max-width: 53ch; }
 .hero-actions { margin-top: 28px; }
 .hero-actions .button { min-height: 55px; padding-inline: 20px; }
-.hero-audience { display: flex; flex-wrap: wrap; gap: 8px 19px; align-items: center; margin-top: 26px; color: var(--muted); font-size: .825rem; font-weight: 600; }
+.hero-audience { display: flex; flex-wrap: wrap; gap: 8px 19px; align-items: center; margin-top: 26px; color: #ffebdf; font-size: .825rem; font-weight: 600; }
 .hero-audience span { display: inline-flex; gap: 6px; align-items: center; }
-.hero-audience svg { color: var(--red-dark); }
+.hero-audience svg { color: #ffc3a4; }
 .hero-visual { position: relative; min-width: 0; }
 .hero-visual::before { content: ""; position: absolute; inset: 12% -5% -6% 16%; border: 1px solid #f1c7ca; border-radius: 20px; transform: rotate(5deg); z-index: -1; }
 .ecosystem { padding: 19px; background: #ffffff; border: 1px solid #efdcdd; border-radius: 18px; box-shadow: 0 20px 50px #67181b11, 0 3px 10px #4f000009; max-width: 590px; }
@@ -447,8 +455,8 @@ small { font-size: .825rem; }
   :root { --header: 64px; }
   .wordmark { width: 150px; height: 38px; }
   .header-cta { display: none; }
-  .hero { background: linear-gradient(158deg,#fff 22%,#fff8f8 66%,#fff0f1); }
-  .hero-grid-bg { inset: 30% 0 0 0; mask-image: linear-gradient(160deg,transparent,black 55%); }
+  .hero-backdrop { background-position: 43% center; }
+  .hero::after { background: linear-gradient(165deg, #190905cd, #241008a8 48%, #24100833); }
   .hero-inner { grid-template-columns: 1fr; gap: 32px; padding-block: 49px 52px; }
   .hero-copy .eyebrow { margin-bottom: 15px; }
   .hero-copy > p { margin-top: 17px; }
