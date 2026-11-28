@@ -11,7 +11,7 @@ export default function CareersPage() {
     <section className="inner-hero"><div className="container">
       <Breadcrumbs items={[{ name: "Careers", href: "/careers" }]} />
       <Eyebrow>Careers</Eyebrow>
-      <h1>Work at Outrise Digital.</h1>
+      <h1>Join the Outrisers.</h1>
       <p>Join the people who plan campaigns, study what converts and help clients grow.</p>
     </div></section>
     <section className="section"><div className="container">
