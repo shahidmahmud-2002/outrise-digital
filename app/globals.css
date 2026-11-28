@@ -145,14 +145,14 @@ small { font-size: .825rem; }
 .engine-title > span { display: grid; place-items: center; width: 33px; height: 33px; border-radius: 7px; color: var(--red-dark); background: var(--red-soft); }
 .signal-dots { display: flex; align-items: center; gap: 5px; padding-right: 3px; }
 .signal-dots i { width: 6px; height: 6px; border-radius: 50%; background: #d4d4d4; }
-.signal-dots i:first-child { background: #ec8589; }
+.signal-dots i.active { background: #ec8589; }
 .engine-flow { display: grid; grid-template-columns: minmax(95px, 1fr) minmax(22px, .49fr) minmax(130px, 1.3fr); align-items: center; padding-block: 13px 16px; }
 .engine-platforms { display: grid; gap: 10px; }
 .engine-platform { height: 48px; display: flex; align-items: center; gap: 8px; padding: 0 10px; border: 1px solid var(--border); border-radius: 7px; background: white; color: var(--ink); font-size: .875rem; font-weight: 650; white-space: nowrap; text-align: start; transition: border-color .2s, background .2s; }
 .engine-platform:hover, .engine-platform[aria-pressed="true"] { border-color: #e9969b; background: #fff7f7; }
 .signal-paths { height: 162px; width: 100%; overflow: visible; }
 .signal-paths path { fill: none; stroke: #d7d7d7; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
-.signal-paths .active-path { stroke: var(--red); stroke-width: 2; stroke-dasharray: 6 4; animation: flow 1.5s linear 3; }
+.signal-paths .active-path { stroke: var(--red); stroke-width: 2; stroke-dasharray: 6 4; animation: flow 1.5s linear infinite; }
 @keyframes flow { to { stroke-dashoffset: -30; } }
 .engine-funnel { display: flex; align-items: center; gap: 10px; padding: 15px 11px; background: #fff5f5; border: 1px solid #f3d5d6; border-radius: 9px; line-height: 1.35; min-width: 0; }
 .engine-funnel strong { display: block; font-size: .9rem; }
