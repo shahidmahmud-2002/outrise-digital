@@ -19,6 +19,6 @@ export default async function Contact() {
       </div>
       <LeadForm services={services.map(({ slug, title }) => ({ slug, title }))} source="/contact" mode="contact" />
     </div></section>
-    <SocialLinks businessName={settings.business_name} />
+    <SocialLinks settings={settings} />
   </>;
 }

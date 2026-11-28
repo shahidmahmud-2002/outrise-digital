@@ -11,13 +11,24 @@
 }
 .kicker { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; font-size: .86rem; font-weight: 650; }
 .kicker::before { content: ""; width: 24px; height: 2px; background: var(--red); }
-.intro h2 { font-size: clamp(2rem, 3.5vw, 3.35rem); line-height: 1.05; letter-spacing: -.04em; }
-.intro em { display: block; color: #ff777c; font-family: Georgia, serif; font-weight: 500; }
+.logo { display: inline-flex; max-width: 100%; padding: 10px 16px; background: var(--white); border-radius: 9px; }
+.logo img { display: block; width: clamp(160px, 16vw, 212px); max-width: 100%; height: auto; }
 .summary { max-width: 34ch; margin-top: 18px; color: #e0d9d9; }
 .grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .card { height: 100%; display: flex; flex-direction: column; align-items: flex-start; padding: 18px; border: 1px solid #494042; border-radius: 13px; background: #232021; }
-.card:hover, .card:focus-visible { border-color: #ff777c; background: #302325; }
-.card:focus-visible { outline-color: #ff777c; }
+.card[data-platform="facebook"] { --brand: #1877f2; }
+.card[data-platform="instagram"] { --brand: #e1306c; --wash: linear-gradient(130deg, #582884, #952351 62%, #99440e); }
+.card[data-platform="youtube"] { --brand: #ff0033; }
+.card[data-platform="behance"] { --brand: #1769ff; }
+.card[data-platform="linkedin"] { --brand: #0a66c2; }
+.card[data-platform="whatsapp"] { --brand: #25d366; }
+.card:is(:hover, :focus-visible, :active) {
+  border-color: var(--brand);
+  background: var(--wash, linear-gradient(135deg, color-mix(in srgb, var(--brand) 60%, #161616), color-mix(in srgb, var(--brand) 30%, #161616)));
+}
+.card:is(:hover, :focus-visible, :active) .icon { background: color-mix(in srgb, var(--brand) 70%, #161616); }
+.card:is(:hover, :focus-visible, :active) .detail { color: var(--white); }
+.card:focus-visible { outline: 2px solid white; outline-offset: 3px; }
 .icon { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 22px; border-radius: 10px; background: #4b2227; }
 .card strong { font-size: 1rem; }
 .detail { color: #d4ccce; line-height: 1.4; font-size: .86rem; }
