@@ -71,6 +71,10 @@ Configure the relevant IDs under **Admin → Site Settings**. The site loads ana
 
 GTM receives events prefixed with `outrise_`. These include `page_view`, `service_view`, `cta_click`, `form_start`, `lead_submitted`, `consultation_requested`, `whatsapp_click`, `email_click`, and `phone_click` after the prefix. Keep each destination’s conversion tag in one place. When using the direct connector for a destination, avoid adding the same conversion to the GTM container. Use the same event identifier for the matching browser and server conversions. The integrations transmit no submitted name, email, phone number, or free-text response to analytics. Server advertising events require advertising consent and valid vendor browser identifiers.
 
+## Careers
+
+The Careers menu opens the job list at `/careers`. Each position has its own application form. Review submissions at `/admin/applications`. The hosted Site stores applications in its D1 binding and accepts the Site owner’s ChatGPT sign-in, matched to the server-side `HIRING_OWNER_EMAIL` setting. Administrators with an existing Supabase admin session can also review applications. On standalone Next.js deployments, apply the Supabase migrations and configure the existing Supabase credentials to store and review applications.
+
 ## Assets and launch checklist
 
 The site uses the supplied Outrise symbol for its branding.

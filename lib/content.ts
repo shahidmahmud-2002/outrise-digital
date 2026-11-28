@@ -254,6 +254,7 @@ export const navLinks = [
   { label: "About", href: "/about" },
   { label: "Our Process", href: "/#process" },
   { label: "Insights", href: "/blog" },
+  { label: "Careers", href: "/careers" },
   { label: "Contact", href: "/contact" },
 ];
 

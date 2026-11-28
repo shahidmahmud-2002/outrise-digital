@@ -1,0 +1,25 @@
+.openings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(9rem, auto) auto;
+  gap: clamp(1rem, 4vw, 4rem);
+  align-items: center;
+  padding: 1.7rem .5rem;
+  color: var(--ink);
+  border-bottom: 1px solid var(--border);
+}
+.row h3 { margin: .35rem 0; font-size: clamp(1.4rem, 2.7vw, 2.1rem); }
+.row p { max-width: 58ch; color: var(--muted); }
+.row > span { align-self: center; }
+.row:hover h3, .row:focus-visible h3 { color: var(--red-dark); }
+.pay { display: grid; gap: .15rem; }
+.pay span { font-size: .875rem; color: var(--muted); }
+@media (max-width: 720px) {
+  .row { grid-template-columns: 1fr auto; }
+  .row > div:first-child { grid-column: 1 / -1; }
+}

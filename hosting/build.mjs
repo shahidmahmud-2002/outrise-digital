@@ -43,5 +43,6 @@ const config = JSON.parse(await readFile("wrangler.jsonc", "utf8"));
 await writeFile("dist/server/wrangler.json", JSON.stringify({
   name: config.name, main: "index.js",
   compatibility_date: config.compatibility_date, compatibility_flags: config.compatibility_flags,
+  d1_databases: config.d1_databases,
   no_bundle: true,
 }, null, 2));

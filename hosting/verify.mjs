@@ -11,6 +11,7 @@ const origin = process.env.SITE_URL || "https://outrise.test";
 const runtime = new Miniflare(convertV4MiniflareOptions({
   name: config.name, compatibilityDate: config.compatibility_date, compatibilityFlags: config.compatibility_flags,
   modulesRoot: root, modules: [{ type: "ESModule", path: entry, contents: await readFile(entry) }],
+  d1Databases: ["DB"], bindings: { HIRING_OWNER_EMAIL: "owner@example.test" },
   host: "127.0.0.1", cf: false,
 }));
 const request = (pathname, options = {}) => runtime.dispatchFetch(new URL(pathname, origin), { redirect: "manual", ...options });
@@ -39,6 +40,27 @@ try {
     assert.equal(response.status, 200, page);
     assert.match(await response.text(), /<h1\b/, page);
   }
+  const jobs = await (await request("/careers")).text();
+  for (const slug of ["junior-marketer", "senior-marketer", "sales-and-support-executive"]) {
+    assert.ok(jobs.includes(`href="/careers/${slug}"`));
+    assert.match(await (await request(`/careers/${slug}`)).text(), /Submit application/);
+  }
+  assert.equal((await request("/careers/unknown")).status, 404);
+  const db = await runtime.getD1Database("DB");
+  const migration = await readFile(new URL("../drizzle/0000_lumpy_prima.sql", import.meta.url), "utf8");
+  for (const statement of migration.split("--> statement-breakpoint")) await db.prepare(statement.trim()).run();
+  const candidate = { id: crypto.randomUUID(), role: "junior-marketer", name: "Example Candidate", email: "candidate@example.test",
+    experience: "I track paid campaign performance.", resume: "", consent: true, trap: "" };
+  const apply = body => request("/api/applications", {
+    method: "POST", headers: { origin, "content-type": "application/json" }, body: JSON.stringify(body),
+  });
+  assert.equal((await apply({ ...candidate, role: "unknown" })).status, 422);
+  for (let attempt = 0; attempt < 2; attempt++) assert.deepEqual(await (await apply(candidate)).json(), { saved: true });
+  assert.equal((await db.prepare("SELECT count(*) as count FROM job_applications").first()).count, 1);
+  const dashboard = async headers => (await request("/admin/applications", { headers })).text();
+  assert.doesNotMatch(await dashboard({}), /candidate@example/);
+  assert.doesNotMatch(await dashboard({ "oai-authenticated-user-id": "visitor", "oai-authenticated-user-email": "visitor@example.test" }), /candidate@example/);
+  assert.match(await dashboard({ "oai-authenticated-user-id": "owner", "oai-authenticated-user-email": "owner@example.test" }), /candidate@example/);
   const navigation = await request("/services/meta-ads?_rsc", { headers: { RSC: "1" } });
   assert.equal(navigation.status, 200);
   assert.match(navigation.headers.get("content-type") || "", /text\/x-component/);

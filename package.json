@@ -12,7 +12,8 @@
     "test:sites": "node hosting/verify.mjs",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "next typegen && tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit",
+    "db:generate": "drizzle-kit generate"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
@@ -30,11 +31,14 @@
     "zod": "^4.3.6"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261128.1",
     "@opennextjs/cloudflare": "1.20.19",
     "@tailwindcss/postcss": "^4.2.0",
     "@types/node": "^24.0.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
+    "drizzle-kit": "^0.31.11",
+    "drizzle-orm": "^0.45.4",
     "eslint": "^9.39.0",
     "eslint-config-next": "^16.1.0",
     "miniflare": "5.20261127.0-beta",
