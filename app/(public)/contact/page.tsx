@@ -1,3 +1,4 @@
+import { SocialLinks } from "./social-links";
 import { Action, Breadcrumbs, ContactChannels, Eyebrow, Logo, Office, SectionHeading } from "@/components/ui";
 import { LeadForm } from "@/components/lead-form";
 import { getServices, getSettings, pageMeta } from "@/lib/site";
@@ -18,5 +19,6 @@ export default async function Contact() {
       </div>
       <LeadForm services={services.map(({ slug, title }) => ({ slug, title }))} source="/contact" mode="contact" />
     </div></section>
+    <SocialLinks businessName={settings.business_name} />
   </>;
 }
