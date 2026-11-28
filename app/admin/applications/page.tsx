@@ -1,8 +1,6 @@
 import Link from "next/link";
-import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { getAdmin } from "@/lib/auth";
-import { hiringEnv, type Application } from "@/lib/applications";
+import { hiringAccess, hiringEnv, type Application } from "@/lib/applications";
 import { openings } from "@/lib/careers";
 import { adminDate, AdminHeading, AdminPanel } from "../(protected)/admin-ui";
 
@@ -11,10 +9,7 @@ const pageSize = 25;
 
 export default async function Applications({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
   const { DB, HIRING_OWNER_EMAIL } = hiringEnv();
-  const identity = await headers();
-  const siteOwner = DB && HIRING_OWNER_EMAIL && identity.get("oai-authenticated-user-id") &&
-    identity.get("oai-authenticated-user-email")?.toLowerCase() === HIRING_OWNER_EMAIL.toLowerCase();
-  const admin = siteOwner ? null : await getAdmin();
+  const { siteOwner, admin } = await hiringAccess();
   if (!siteOwner && !admin) {
     if (!DB || !HIRING_OWNER_EMAIL) redirect("/admin/login");
     return <main className="admin-login"><div className="admin-login-card">
@@ -41,6 +36,13 @@ export default async function Applications({ searchParams }: { searchParams: Pro
       <p><strong>{openings.find(job => job.slug === row.role)?.title ?? (row.role === "sales-and-support-executive" ? "Sales and Support Executive" : row.role)}</strong> · {adminDate(row.created_at)}</p>
       <p><a className="text-link" href={`mailto:${row.email}`}>{row.email}</a></p>
       <p style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{row.experience}</p>
+      {row.cv_key && <>
+        <p>{[row.phone, row.role_level, row.experience_level].filter(Boolean).join(" · ")}</p>
+        {row.expected_salary && <p>Expected monthly salary (BDT): {row.expected_salary}</p>}
+        {row.notice_period && <p>Notice period: {row.notice_period}</p>}
+        {row.source && <p>Heard about Outrise through: {row.source}</p>}
+        <p><a className="text-link" href={`/admin/applications/${row.id}/cv`}>Download CV</a></p>
+      </>}
       {row.resume && <a className="text-link" href={row.resume} target="_blank" rel="noopener noreferrer">View CV or portfolio</a>}
     </AdminPanel>)}
     <div className="actions">{page > 1 && <Link className="text-link" href={`${path}?page=${page - 1}`}>Previous page</Link>}

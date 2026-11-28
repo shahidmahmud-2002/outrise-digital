@@ -23,14 +23,3 @@
   .row { grid-template-columns: 1fr auto; }
   .row > div:first-child { grid-column: 1 / -1; }
 }
-
-.brief h2 { margin: 2.5rem 0 1rem; font-size: clamp(1.6rem, 3vw, 2.35rem); }
-.brief h2:first-child { margin-top: 0; }
-.brief h3 { margin: 1.5rem 0 .5rem; font-size: 1.15rem; }
-.brief p, .brief li { color: var(--muted); margin-bottom: .75rem; }
-.brief ul { list-style: disc; padding-inline-start: 1.4rem; }
-.brief table { border-collapse: collapse; width: 100%; margin-block: 1.25rem; }
-.brief caption { text-align: left; font-weight: 700; padding-bottom: .5rem; }
-.brief td, .brief th { padding: .6rem .5rem; border-bottom: 1px solid var(--border); text-align: left; }
-.brief tbody th { font-weight: 400; }
-.brief td, .brief thead th:last-child { text-align: right; }

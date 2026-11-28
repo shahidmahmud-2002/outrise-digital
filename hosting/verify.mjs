@@ -11,7 +11,7 @@ const origin = process.env.SITE_URL || "https://outrise.test";
 const runtime = new Miniflare(convertV4MiniflareOptions({
   name: config.name, compatibilityDate: config.compatibility_date, compatibilityFlags: config.compatibility_flags,
   modulesRoot: root, modules: [{ type: "ESModule", path: entry, contents: await readFile(entry) }],
-  d1Databases: ["DB"], bindings: { HIRING_OWNER_EMAIL: "owner@example.test" },
+  d1Databases: ["DB"], r2Buckets: ["BUCKET"], bindings: { HIRING_OWNER_EMAIL: "owner@example.test" },
   host: "127.0.0.1", cf: false,
 }));
 const request = (pathname, options = {}) => runtime.dispatchFetch(new URL(pathname, origin), { redirect: "manual", ...options });
@@ -48,16 +48,34 @@ try {
   assert.equal((await request("/careers/sales-and-support-executive")).status, 308);
   assert.equal((await request("/careers/unknown")).status, 404);
   const db = await runtime.getD1Database("DB");
-  const migration = await readFile(new URL("../drizzle/0000_lumpy_prima.sql", import.meta.url), "utf8");
-  for (const statement of migration.split("--> statement-breakpoint")) await db.prepare(statement.trim()).run();
+  for (const name of ["0000_lumpy_prima", "0001_application_details"]) {
+    const sql = await readFile(new URL(`../drizzle/${name}.sql`, import.meta.url), "utf8");
+    for (const statement of sql.split("--> statement-breakpoint")) await db.prepare(statement.trim()).run();
+  }
   const candidate = { id: crypto.randomUUID(), role: "junior-marketer", name: "Example Candidate", email: "candidate@example.test",
-    experience: "I track paid campaign performance.", resume: "", consent: true, trap: "" };
-  const apply = body => request("/api/applications", {
-    method: "POST", headers: { origin, "content-type": "application/json" }, body: JSON.stringify(body),
-  });
+    experience: "I track paid campaign performance.", resume: "", consent: "on", trap: "", phone: "+8801712345678",
+    role_level: "Junior", experience_level: "1–2 years", expected_salary: "20000", notice_period: "1 week", source: "Referral" };
+  const pdf = "%PDF-1.7\nExample CV\n%%EOF";
+  async function apply(body, file = new Blob([pdf])) {
+    const form = new FormData();
+    for (const [key,value] of Object.entries(body)) form.set(key,value);
+    if (file) form.set("cv",file,"resume.pdf");
+    const wire = new Response(form);
+    return request("/api/applications", { method: "POST", headers: { origin, "content-type": wire.headers.get("content-type") }, body: await wire.arrayBuffer() });
+  }
+  assert.equal((await apply(candidate,null)).status, 422);
+  assert.equal((await apply(candidate,new Blob(["not a PDF"]))).status, 422);
+  assert.equal((await apply(candidate,new Blob([new Uint8Array(3*1024*1024+1)]))).status, 422);
   assert.equal((await apply({ ...candidate, role: "unknown" })).status, 422);
   for (let attempt = 0; attempt < 2; attempt++) assert.deepEqual(await (await apply(candidate)).json(), { saved: true });
   assert.equal((await db.prepare("SELECT count(*) as count FROM job_applications").first()).count, 1);
+  const download = `/admin/applications/${candidate.id}/cv`;
+  assert.equal((await request(download)).status,403);
+  const ownerHeaders = { "oai-authenticated-user-id": "owner", "oai-authenticated-user-email": "owner@example.test" };
+  const cv = await request(download, { headers: ownerHeaders });
+  assert.equal(cv.headers.get("cache-control"),"private, no-store");
+  assert.equal(await cv.text(),pdf);
+  assert.equal((await (await runtime.getR2Bucket("BUCKET")).list()).objects.length,1);
   const dashboard = async headers => (await request("/admin/applications", { headers })).text();
   assert.doesNotMatch(await dashboard({}), /candidate@example/);
   assert.doesNotMatch(await dashboard({ "oai-authenticated-user-id": "visitor", "oai-authenticated-user-email": "visitor@example.test" }), /candidate@example/);

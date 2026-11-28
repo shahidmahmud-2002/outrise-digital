@@ -73,7 +73,7 @@ GTM receives events prefixed with `outrise_`. These include `page_view`, `servic
 
 ## Careers
 
-The Careers menu opens the job list at `/careers`. Each position has its own application form. Review submissions at `/admin/applications`. The hosted Site stores applications in its D1 binding and accepts the Site owner’s ChatGPT sign-in, matched to the server-side `HIRING_OWNER_EMAIL` setting. Administrators with an existing Supabase admin session can also review applications. On standalone Next.js deployments, apply the Supabase migrations and configure the existing Supabase credentials to store and review applications.
+The Careers menu opens the job list at `/careers`. Each position has its own application form with a required PDF, DOC or DOCX CV (up to 3 MB). CV files are stored in the private R2 BUCKET binding on Sites and the private hiring-cvs bucket on Supabase deployments. Reviewers download files from the authenticated application dashboard. Review submissions at `/admin/applications`. The hosted Site stores applications in its D1 binding and accepts the Site owner’s ChatGPT sign-in, matched to the server-side `HIRING_OWNER_EMAIL` setting. Administrators with an existing Supabase admin session can also review applications. On standalone Next.js deployments, apply the Supabase migrations and configure the existing Supabase credentials to store and review applications.
 
 ## Assets and launch checklist
 
