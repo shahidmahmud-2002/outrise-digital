@@ -18,20 +18,12 @@ export const openings = [
   },
   {
     slug: "senior-marketer",
-    title: "Senior Marketer",
+    title: "Performance Marketer",
     team: "Performance marketing",
     salary: "৳25,000–35,000",
-    summary: "Own campaign strategy, guide budget decisions and help junior marketers run better experiments.",
-    responsibilities: [
-      "Set campaign objectives and allocate budgets across paid channels.",
-      "Review attribution and campaign results before recommending changes.",
-      "Work with creative and client teams to plan tests and explain the results.",
-    ],
-    skills: [
-      "Hands-on experience managing paid acquisition campaigns.",
-      "Confidence interpreting conversion data and diagnosing changes in performance.",
-      "Ability to give practical feedback and explain trade-offs to clients.",
-    ],
+    experience: "Senior level · 2+ years of hands-on experience",
+    location: "Mirpur-11, Avenue-5, Main Road, Dhaka",
+    summary: "Own paid acquisition from market research and creative strategy to media buying, measurement and profitable growth.",
   },
   {
     slug: "business-development-client-relationship-executive",

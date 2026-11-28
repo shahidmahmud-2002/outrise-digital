@@ -18,7 +18,7 @@ export default function CareersPage() {
       <h2 className="section-subtitle">Open positions</h2>
       <ul className={styles.openings}>{openings.map(role => <li key={role.slug}>
         <Link className={styles.row} href={`/careers/${role.slug}`}>
-          <div><span className="functional-label">{role.team}</span><h3>{role.title}</h3><p>{role.summary}</p></div>
+          <div><span className="functional-label">{role.team}</span><h3>{role.title}</h3>{role.experience && <span>{role.experience}</span>}<p>{role.summary}</p></div>
           <div className={styles.pay}><strong>{role.salary}</strong><span>BDT per month</span>{role.incentive && <span>+ {role.incentive}</span>}</div>
           <span className="text-link">View role</span>
         </Link>
