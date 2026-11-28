@@ -1,4 +1,4 @@
-.section { padding-block: clamp(32px, 5vw, 72px); }
+.section { padding-block: clamp(16px, 2vw, 28px); }
 .panel {
   display: grid;
   grid-template-columns: minmax(0, .95fr) minmax(0, 1.85fr);

@@ -8,12 +8,12 @@ export const generateMetadata = () => pageMeta("/contact", "Contact", "Tell Outr
 export default async function Contact() {
   const [settings, services] = await Promise.all([getSettings(), getServices()]);
   return <>
-    <section className="inner-hero"><div className="container">
+    <section className="inner-hero contact-hero"><div className="container">
       <Breadcrumbs items={[{ name: "Contact", href: "/contact" }]} />
       <Eyebrow>Contact {settings.business_name}</Eyebrow><h1>Where is growth getting stuck?</h1>
       <p>Tell us what you want to improve. We’ll review your request and get back to you to discuss what makes sense for the business.</p>
     </div></section>
-    <section className="section section--soft"><div className="container lead-layout">
+    <section className="contact-inquiry section--soft"><div className="container lead-layout">
       <div><SectionHeading title="Get in touch" /><div className="contact-card"><Logo settings={settings} /><Office settings={settings} /><ContactChannels settings={settings} /></div>
         <div className="section-action"><Action href="/book-consultation" variant="outline">{settings.strategy_label}</Action></div>
       </div>

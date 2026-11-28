@@ -379,6 +379,8 @@ small { font-size: .825rem; }
 .tool-tags span, .article-filters a { border: 1px solid var(--border); font-size: .925rem; color: var(--muted); padding: 6px 11px; border-radius: 6px; background: var(--surface); }
 .article-filters { margin-bottom: 24px; }
 .article-filters a[aria-current], .article-filters a:hover { background: var(--red-soft); color: var(--red-dark); border-color: #edb9bb; }
+.contact-hero .container { padding-block-end: clamp(18px, 2.5vw, 36px); }
+.contact-inquiry { padding-block: clamp(20px, 2.5vw, 32px); }
 .contact-card { display: grid; gap: 16px; place-items: start; }
 .appointment-note { display: flex; gap: 10px; padding: 13px; border-radius: 8px; background: var(--red-soft); margin-top: 23px; color: var(--red-dark); }
 .appointment-note svg { margin-top: 3px; }
