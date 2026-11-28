@@ -7,6 +7,7 @@ Verification date: November 28, 2026. The application ran as an optimized Next.j
 | Area | Result |
 | --- | --- |
 | Build checks | Production build, ESLint, and TypeScript passed. |
+| Sites release | Loaded the packaged entrypoint in an isolated Cloudflare Worker. Checked homepage HTML, linked JavaScript, CSS and fonts, public pages, the social card, admin access, lead form validation, and a missing route. |
 | Public pages and SEO | Verified the home page, all nine service pages, about, services, insights, contact, booking, legal, and confirmation routes. Verified custom 404, draft exclusion, canonical metadata, sitemap, robots, and the generated social image. |
 | Links and actions | Checked 46 unique internal links and anchors across 18 public pages. Exercised the desktop mega menu, audit CTA, and mobile drawer. |
 | Responsive layouts | Checked 360, 390, 768, 1024, 1440, and 1920 px widths on the homepage, a core service page, contact, and booking. None of the tested pages overflowed horizontally. |

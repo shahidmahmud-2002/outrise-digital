@@ -80,7 +80,7 @@ export async function pageMeta(path: string, title: string, description: string,
   const origin = siteOrigin();
   const headline = edit?.title || (path === "/" ? settings.seo_title : `${title} | ${settings.business_name}`);
   const summary = edit?.description || (path === "/" ? settings.seo_description : description);
-  const image = imageUrl(edit?.social_image || settings.social_image) || "/opengraph-image";
+  const image = imageUrl(edit?.social_image || settings.social_image) || "/images/brand/social-card.png";
   return {
     title: headline,
     description: summary,

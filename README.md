@@ -51,6 +51,12 @@ The two migrations create the tables and access policies, configure the public i
 
 The deployment uses Vercel’s trusted client-IP header for the database-backed rate limiter. For another reverse proxy, configure `TRUST_PROXY_IP_HEADER` only to a header that the proxy overwrites. Rotate the optional `RATE_LIMIT_SECRET` independently of Supabase keys. The `rate_limit_buckets` table can be pruned using `delete from public.rate_limit_buckets where window_started < now() - interval '7 days';` in your scheduled database maintenance.
 
+## Build the ChatGPT Sites review
+
+Set `SITE_URL` to the review site's HTTPS origin. Run `npm ci`, `npm run build:sites`, and `npm run test:sites`. The build packages the Next.js server and its public assets into `dist/server/index.js`. Upload `.openai/hosting.json` and `dist/server` together through the Sites publishing workflow.
+
+For an owner-only review that includes a downloadable source ZIP, commit the source first and run `npm run build:sites -- --include-source`. The download contains the files tracked at that commit. The default social card is in `public/images/brand/social-card.png`. Administrators can select a different image for the site or an individual page.
+
 ## Analytics and consent
 
 Configure the relevant IDs under **Admin → Site Settings**. The site loads analytics and advertising tags after the visitor enables the corresponding consent category. Leave IDs blank for integrations you haven’t enabled.
