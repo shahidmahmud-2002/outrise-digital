@@ -10,9 +10,9 @@ const channels = [
   { slug: "tiktok-ads", title: "TikTok Ads", role: "Create demand", signal: "Creative testing", icon: Layers3 },
 ];
 
-export function GrowthChart({ theme = "red" }: { theme?: "red" | "blue" | "ink" }) {
+export function GrowthChart({ theme = "red" }: { theme?: "red" | "blue" | "ink" | "card" }) {
   const id = useId();
-  const color = { red: "#e51e26", blue: "#3867ee", ink: "#181818" }[theme];
+  const color = { red: "#e51e26", blue: "#3867ee", ink: "#181818", card: "var(--card-accent, #e51e26)" }[theme];
   return <svg className="growth-chart" viewBox="0 0 330 113" preserveAspectRatio="none" aria-hidden="true">
     <defs><linearGradient id={id} x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stopColor={color} stopOpacity=".22" /><stop offset="1" stopColor={color} stopOpacity=".015" /></linearGradient></defs>
     <path d="M0 24H330M0 48H330M0 72H330M0 96H330M55 0V112M110 0V112M165 0V112M220 0V112M275 0V112" fill="none" stroke="currentColor" strokeOpacity=".095" strokeDasharray="3 4" />
